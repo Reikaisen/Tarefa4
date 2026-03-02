@@ -3,16 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo da sorte</title>
-    <script src="script.js">
-    </script>
+    <title>Adivinhe o Número</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>Jogue para advinhar</h1>
-    <p>Imagine um número de 1 a 100, nesse jogo você deve tentar advinhá-lo em 10 tentativas. Se conseguir, ganha!</p>
-    <input type="number" id="palpite">Palpite<input>
-    <button onclick="" id="valorInformado">Chutar</button>
-    <p>Lembre-se que é de 1 a 100!</p>
-    <p>Tentantivas restantes = 1</p>
+    <main class="game-container">
+        <header class="game-header">
+            <h1>Adivinhe o Número</h1>
+            <p class="game-description">Tente adivinhar o número entre 1 e 100!</p>
+            <p class="game-invitation">Vamos jogar?</p>
+        </header>
+
+        <section class="player-section">
+            <h2>Jogador</h2>
+            <form class="game-form" onsubmit="return false;">
+                <div class="input-group">
+                    <label for="name">Qual seu nome?</label>
+                    <input type="text" id="name" placeholder="Digite seu nome" required>
+                </div>
+                <div class="input-group">
+                    <label for="userGuess">Qual o palpite?</label>
+                    <input type="number" id="userGuess" min="1" max="100" placeholder="1-100" required>
+                </div>
+                <div class="game-status">
+                    <p id="guessRemaining" class="attempts-remaining">Faltam 10 tentativas</p>
+                    <p id="resultGame" class="result-message"></p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="guessButton()">Chutar</button>
+            </form>
+        </section>
+
+        <section class="controls-section">
+            <button type="button" class="btn btn-secondary" onclick="setNewGame()">Jogar Novamente</button>
+        </section>
+
+        <section class="hint-section">
+            <h2>Faixa do seu Palpite</h2>
+            <div class="hint-container">
+                <ul id="hintGuess" class="hint-list">
+                    <li class="hint-min">1</li>
+                    <li class="hint-separator">|||</li>
+                    <li class="hint-max">100</li>
+                </ul>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
